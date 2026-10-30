@@ -210,7 +210,7 @@ void ELIST::draw_list_gen_handle_neighbour(std::vector<LIST>& full_draw, ENTRY& 
 			auto item = neighbour.get_nth_item(2 + neigh_camitems + ref_ent_idx);
 			int ent_pos_scale = 4;
 			auto ent_pos_data = PROPERTY::get_offset(item, ENTITY_PROP_PATH_SCALE);
-			if (ent_pos_data != 0)
+			if (ent_pos_data != 0 && m_is_crash3)
 			{
 				auto scaling_value = from_s32(item + ent_pos_data + 4);
 				ent_pos_scale = 1 << scaling_value;
