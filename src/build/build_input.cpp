@@ -517,7 +517,7 @@ bool ELIST::read_and_parse_nsf(CHUNKS* chunks, bool stats_only, const char* fpat
 				if (ntry.get_entry_type() == EntryType::Zone)
 				{
 					ntry.check_zone_item_count();
-					ntry.parse_spawns(m_spawns);
+					ntry.parse_spawns(m_spawns, *this);
 				}
 
 				if (ntry.get_entry_type() == EntryType::GOOL && ntry.get_item_count() == 6)

@@ -363,7 +363,7 @@ void ENTRY::parse_relatives(bool c3)
 		m_related.add(music_ref);
 }
 
-void ENTRY::parse_spawns(SPAWNS& spawns)
+void ENTRY::parse_spawns(SPAWNS& spawns, ELIST& elist)
 {
 	auto seek_spawn = [&](int32_t entity_n) -> ENTITY_PATH
 		{
@@ -377,7 +377,7 @@ void ENTRY::parse_spawns(SPAWNS& spawns)
 
 			int ent_pos_scale = 4;
 			auto ent_pos_offset = PROPERTY::get_offset(item, ENTITY_PROP_PATH_SCALE);
-			if (ent_pos_offset != 0)
+			if (ent_pos_offset != 0 && elist.m_is_crash3)
 			{
 				auto scaling_value = from_u32(item + ent_pos_offset + 4);
 				ent_pos_scale = 1 << scaling_value;

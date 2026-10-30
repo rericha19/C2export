@@ -41,7 +41,7 @@ public:
 	uint32_t get_preloading_flag(uint32_t def, bool c3);
 
 	void parse_relatives(bool c3);
-	void parse_spawns(SPAWNS& spawns);
+	void parse_spawns(SPAWNS& spawns, ELIST& elist);
 
 	// Deconstructs the load or draw lists and saves into a convenient struct.
 	GENERIC_LOAD_LIST get_generic_lists(int32_t prop_code, int32_t cam_index);
