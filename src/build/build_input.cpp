@@ -514,12 +514,6 @@ bool ELIST::read_and_parse_nsf(CHUNKS* chunks, bool stats_only, const char* fpat
 				else
 					ntry.m_chunk = i;
 
-				if (ntry.get_entry_type() == EntryType::Zone)
-				{
-					ntry.check_zone_item_count();
-					ntry.parse_spawns(m_spawns, *this);
-				}
-
 				if (ntry.get_entry_type() == EntryType::GOOL && ntry.get_item_count() == 6)
 				{
 					int32_t gool_type = from_u32(ntry.get_nth_item(0) + 0);
@@ -543,8 +537,12 @@ bool ELIST::read_and_parse_nsf(CHUNKS* chunks, bool stats_only, const char* fpat
 	detect_game();
 	for (auto& ntry : *this)
 	{
-		if (ntry.get_entry_type() == EntryType::Zone)
-			ntry.parse_relatives(m_is_crash3);
+		if (ntry.get_entry_type() != EntryType::Zone)
+			continue;
+
+		ntry.parse_relatives(m_is_crash3);
+		ntry.check_zone_item_count();
+		ntry.parse_spawns(m_spawns, *this);
 	}
 
 	return false;

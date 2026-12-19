@@ -1175,8 +1175,8 @@ void generate_spawn()
 
 	for (int32_t i = 0; i < elist[elist_index].get_entity_count(); i++)
 	{
-		uint8_t* entity = elist[elist_index].get_nth_entity(i);
-		int32_t ID = PROPERTY::get_value(entity, ENTITY_PROP_ID);
+		uint8_t* ent = elist[elist_index].get_nth_entity(i);
+		int32_t ID = PROPERTY::get_value(ent, ENTITY_PROP_ID);
 
 		if (ID == entity_id)
 			entity_index = i;
@@ -1195,14 +1195,27 @@ void generate_spawn()
 		return;
 	}
 
+	uint8_t* entity = elist[elist_index].get_nth_entity(entity_index);
+	int32_t ent_pos_scale = 4;
+
+	int32_t ent_pos_offset = PROPERTY::get_offset(entity, ENTITY_PROP_PATH_SCALE);
+	if (ent_pos_offset != 0 && elist.m_is_crash3)
+	{
+		uint32_t scaling_value = from_u32(entity + ent_pos_offset + 4);
+		ent_pos_scale = 1 << scaling_value;
+
+		printf("[INFO] Entity %d has path scale property: value %u, scale %d\n",
+			entity_id, scaling_value, ent_pos_scale);
+	}
+
 	uint8_t* coll_item = elist[elist_index].get_nth_item(1);
 	uint32_t zone_x = from_u32(coll_item);
 	uint32_t zone_y = from_u32(coll_item + 4);
 	uint32_t zone_z = from_u32(coll_item + 8);
 
-	uint32_t x = (zone_x + 4 * path[0]) << 8;
-	uint32_t y = (zone_y + 4 * path[1]) << 8;
-	uint32_t z = (zone_z + 4 * path[2]) << 8;
+	uint32_t x = (zone_x + ent_pos_scale * path[0]) << 8;
+	uint32_t y = (zone_y + ent_pos_scale * path[1]) << 8;
+	uint32_t z = (zone_z + ent_pos_scale * path[2]) << 8;
 
 	uint8_t arr[0x18] = { 0 };
 	*(uint32_t*)arr = zone_eid;
